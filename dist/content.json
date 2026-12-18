@@ -1,11 +1,20 @@
 {
-  "resume": "/adithyan-kg-resume.pdf",
+  "resume": "/uploads/ADITHYANKG_10.pdf",
   "hero": {
     "intro": "I’m Adithyan KG. I build LLM-powered applications, RAG systems, and agentic workflows—turning machine learning and language models into software that fits into real healthcare and business work.",
     "stats": [
-      { "value": "~2 years", "label": "Professional experience" },
-      { "value": "Python at the core", "label": "FastAPI · LangChain · LangGraph" },
-      { "value": "Applied intelligence", "label": "Healthcare · ERP agents · Automation" }
+      {
+        "value": "~2 years",
+        "label": "Professional experience"
+      },
+      {
+        "value": "Python at the core",
+        "label": "FastAPI · LangChain · LangGraph"
+      },
+      {
+        "value": "Applied intelligence",
+        "label": "Healthcare · ERP agents · Automation"
+      }
     ]
   },
   "about": [
@@ -37,33 +46,80 @@
     }
   ],
   "certifications": [
-    { "name": "Building AI Agents with MongoDB", "issuer": "MongoDB" },
-    { "name": "Claude Academy: Claude Code 101", "issuer": "Anthropic" },
-    { "name": "Claude Academy: Claude with Amazon Bedrock", "issuer": "Anthropic" },
-    { "name": "Generative AI: From Prompts to Partnership", "issuer": "LinkedIn Learning" },
-    { "name": "The Joy of Computing using Python", "issuer": "NPTEL, IIT Madras" },
-    { "name": "Front-end Development Using React.js", "issuer": "Bridgeon Solutions" }
+    {
+      "name": "Building AI Agents with MongoDB",
+      "issuer": "MongoDB"
+    },
+    {
+      "name": "Claude Academy: Claude Code 101",
+      "issuer": "Anthropic"
+    },
+    {
+      "name": "Claude Academy: Claude with Amazon Bedrock",
+      "issuer": "Anthropic"
+    },
+    {
+      "name": "Generative AI: From Prompts to Partnership",
+      "issuer": "LinkedIn Learning"
+    },
+    {
+      "name": "The Joy of Computing using Python",
+      "issuer": "NPTEL, IIT Madras"
+    },
+    {
+      "name": "Front-end Development Using React.js",
+      "issuer": "Bridgeon Solutions"
+    }
   ],
   "expertise": [
     {
       "title": "Applied intelligence",
       "description": "Machine learning, language model applications, retrieval-augmented generation, and agentic workflows with tool calling.",
-      "skills": ["LangChain", "LangGraph", "MCP", "RAG", "Ollama", "OpenAI", "Scikit-learn", "CatBoost"]
+      "skills": [
+        "LangChain",
+        "LangGraph",
+        "MCP",
+        "RAG",
+        "Ollama",
+        "OpenAI",
+        "Scikit-learn",
+        "CatBoost"
+      ]
     },
     {
       "title": "Backend & data",
       "description": "Python services and REST APIs for AI-powered business and clinical applications.",
-      "skills": ["Python", "FastAPI", "SQL", "PostgreSQL", "MS SQL Server", "MySQL", "MongoDB"]
+      "skills": [
+        "Python",
+        "FastAPI",
+        "SQL",
+        "PostgreSQL",
+        "MS SQL Server",
+        "MySQL",
+        "MongoDB"
+      ]
     },
     {
       "title": "Deploy & operate",
       "description": "Shipping applications with automated builds, containers, and cloud hosting.",
-      "skills": ["AWS EC2", "Docker", "GitHub Actions", "Jenkins", "Nginx"]
+      "skills": [
+        "AWS EC2",
+        "Docker",
+        "GitHub Actions",
+        "Jenkins",
+        "Nginx"
+      ]
     },
     {
       "title": "Interfaces & automation",
       "description": "Web and mobile interfaces, plus automations that connect AI to everyday workflows.",
-      "skills": ["React.js", "React Native", "n8n", "Make", "Postman"]
+      "skills": [
+        "React.js",
+        "React Native",
+        "n8n",
+        "Make",
+        "Postman"
+      ]
     }
   ],
   "contact": {
