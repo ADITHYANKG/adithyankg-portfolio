@@ -2,7 +2,7 @@
 # which Netlify then deploys. See README.md → "Admin panel".
 backend:
   name: github
-  repo: ADITHYANKG/adithyankg_portfolio
+  repo: ADITHYANKG/adithyankg-portfolio
   branch: main
   commit_messages:
     create: "Admin: add {{slug}}"

@@ -59,7 +59,7 @@ Open /admin/ on the site (for example https://YOUR-SITE.netlify.app/admin/) to e
 
 Sign in, on the live site:
 1. On GitHub, open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
-2. Repository access: only adithyankg_portfolio. Permissions: Contents → Read and write.
+2. Repository access: only adithyankg-portfolio. Permissions: Contents → Read and write.
 3. On /admin/, choose "Sign In Using Access Token" and paste the token. Keep the token private; anyone holding it can edit the site.
 
 Or edit on your computer without a token: run the local server (above), open http://localhost:8000/admin/ in Chrome or Edge, choose "Work with Local Repository" and pick this project folder. Changes are written to your files; commit and push them yourself.
