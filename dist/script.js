@@ -259,3 +259,35 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     .then(apply)
     .catch(error => console.warn('Using the built-in page content.', error));
 })();
+// Résumé preview: the résumé links open the PDF in a dialog, with download and new-tab actions
+(() => {
+  // Browsers without a built-in PDF viewer (most phones) keep the plain download link
+  if (typeof HTMLDialogElement === 'undefined' || navigator.pdfViewerEnabled === false) return;
+  let dialog, frame, downloadLink, openLink;
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'resume-dialog';
+    dialog.setAttribute('aria-label', 'Résumé preview');
+    dialog.innerHTML = '<div class="resume-bar"><span class="eyebrow">RÉSUMÉ PREVIEW</span><div class="resume-actions"><a class="resume-open" target="_blank" rel="noopener">Open in new tab <span aria-hidden="true">↗</span></a><a class="button primary resume-download">Download <span aria-hidden="true">↓</span></a><button class="resume-close" type="button" aria-label="Close preview">✕</button></div></div><iframe class="resume-frame" title="Résumé"></iframe>';
+    frame = dialog.querySelector('.resume-frame');
+    downloadLink = dialog.querySelector('.resume-download');
+    openLink = dialog.querySelector('.resume-open');
+    dialog.querySelector('.resume-close').addEventListener('click', () => dialog.close());
+    // A click on the backdrop lands on the dialog element itself
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { frame.removeAttribute('src'); document.documentElement.classList.remove('dialog-open'); });
+    document.body.append(dialog);
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-resume]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    if (!dialog) build();
+    frame.src = `${link.href}#toolbar=0&view=FitH`;
+    openLink.href = link.href;
+    downloadLink.href = link.href;
+    downloadLink.download = link.download || 'Adithyan-KG-Resume.pdf';
+    document.documentElement.classList.add('dialog-open');
+    dialog.showModal();
+  });
+})();
