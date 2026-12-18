@@ -1,0 +1,74 @@
+{
+  "resume": "/adithyan-kg-resume.pdf",
+  "hero": {
+    "intro": "I’m Adithyan KG. I build LLM-powered applications, RAG systems, and agentic workflows—turning machine learning and language models into software that fits into real healthcare and business work.",
+    "stats": [
+      { "value": "~2 years", "label": "Professional experience" },
+      { "value": "Python at the core", "label": "FastAPI · LangChain · LangGraph" },
+      { "value": "Applied intelligence", "label": "Healthcare · ERP agents · Automation" }
+    ]
+  },
+  "about": [
+    "I’m an AI engineer based in Kozhikode, Kerala, with about two years of professional experience and a foundation in Electronics and Communication Engineering.",
+    "My work spans machine learning, LLM-powered applications, RAG, agentic assistants, Python backends, and automation. I care about building AI that is practical, reliable, and secure enough to trust with real work."
+  ],
+  "experience": [
+    {
+      "period": "2024 — PRESENT",
+      "title": "AI Engineer",
+      "organization": "Ontash India Technologies Pvt Ltd · Kerala",
+      "description": "AI Research & Development team. I design and build LLM-powered applications and agentic systems with LangChain, LangGraph, RAG and tool calling, connected to ERP, messaging and calendar systems. I also develop machine learning models for patient risk prediction, FastAPI backend services, custom Model Context Protocol integrations, and n8n and Make automations, and I deploy and maintain them in production with Docker, CI/CD and AWS."
+    },
+    {
+      "period": "2024",
+      "title": "Intern – Software Development",
+      "organization": "Bridgeon Solutions · Kerala",
+      "description": "Developed a responsive e-commerce web application in React.js with product listings, shopping cart functionality and dynamic user interfaces."
+    }
+  ],
+  "education": [
+    {
+      "period": "2020 — 2024",
+      "degree": "Bachelor of Technology",
+      "field": "Electronics & Communication Engineering",
+      "institution": "Government Engineering College Kozhikode · APJ Abdul Kalam Technological University",
+      "grade": "8.56 / 10",
+      "grade_label": "Cumulative Grade Point Average (85.6%)"
+    }
+  ],
+  "certifications": [
+    { "name": "Building AI Agents with MongoDB", "issuer": "MongoDB" },
+    { "name": "Claude Academy: Claude Code 101", "issuer": "Anthropic" },
+    { "name": "Claude Academy: Claude with Amazon Bedrock", "issuer": "Anthropic" },
+    { "name": "Generative AI: From Prompts to Partnership", "issuer": "LinkedIn Learning" },
+    { "name": "The Joy of Computing using Python", "issuer": "NPTEL, IIT Madras" },
+    { "name": "Front-end Development Using React.js", "issuer": "Bridgeon Solutions" }
+  ],
+  "expertise": [
+    {
+      "title": "Applied intelligence",
+      "description": "Machine learning, language model applications, retrieval-augmented generation, and agentic workflows with tool calling.",
+      "skills": ["LangChain", "LangGraph", "MCP", "RAG", "Ollama", "OpenAI", "Scikit-learn", "CatBoost"]
+    },
+    {
+      "title": "Backend & data",
+      "description": "Python services and REST APIs for AI-powered business and clinical applications.",
+      "skills": ["Python", "FastAPI", "SQL", "PostgreSQL", "MS SQL Server", "MySQL", "MongoDB"]
+    },
+    {
+      "title": "Deploy & operate",
+      "description": "Shipping applications with automated builds, containers, and cloud hosting.",
+      "skills": ["AWS EC2", "Docker", "GitHub Actions", "Jenkins", "Nginx"]
+    },
+    {
+      "title": "Interfaces & automation",
+      "description": "Web and mobile interfaces, plus automations that connect AI to everyday workflows.",
+      "skills": ["React.js", "React Native", "n8n", "Make", "Postman"]
+    }
+  ],
+  "contact": {
+    "email": "adithyankg9@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/adithyan-kg-9a8154258",
+    "github": "https://github.com/ADITHYANKG"
+  }
+}

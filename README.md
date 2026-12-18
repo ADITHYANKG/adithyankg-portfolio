@@ -9,7 +9,7 @@ Complete source of the portfolio, including the animated portrait and project ar
 - Static images and downloadable résumé
 - Fonts loaded from Google Fonts, with local fallback fonts
 
-No package installation, build command, backend, database, or secret key is required.
+No package installation, build command, backend, database, or secret key is required. The admin panel (Sveltia CMS) is loaded from a content delivery network only on the /admin/ page.
 The portrait is a generated raster image with layered perspective and pointer-driven motion; it is not a rotatable three-dimensional mesh.
 
 ## Run locally on Windows
@@ -54,8 +54,23 @@ The included netlify.toml also specifies the publish directory.
 ## Other static hosting
 Serve the contents of dist at the domain root on your static host. For hosting at a subpath, change the leading-slash asset links in index.html to the correct subpath or relative links first.
 
+## Admin panel
+Open /admin/ on the site (for example https://YOUR-SITE.netlify.app/admin/) to edit the résumé, introduction, About paragraphs, work experience, education, certifications, expertise cards and contact links through forms. These details live in dist/content.json; the page loads that file and it overrides the matching text in index.html. Each save is a commit to the main branch on GitHub, so the site must be connected to GitHub in Netlify ("automatic updates" below); the change is live about a minute later.
+
+Sign in, on the live site:
+1. On GitHub, open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
+2. Repository access: only adithyankg_portfolio. Permissions: Contents → Read and write.
+3. On /admin/, choose "Sign In Using Access Token" and paste the token. Keep the token private; anyone holding it can edit the site.
+
+Or edit on your computer without a token: run the local server (above), open http://localhost:8000/admin/ in Chrome or Edge, choose "Work with Local Repository" and pick this project folder. Changes are written to your files; commit and push them yourself.
+
+To upload a new résumé, open Portfolio → Portfolio details, replace the file in the Résumé field and save. Uploads are stored in dist/uploads.
+
+The fields are defined in dist/admin/config.yml. Project stories and artwork are not in the admin panel; edit those in dist/index.html.
+
 ## Edit
-- Text, project stories, links: dist/index.html
+- Details covered by the admin panel: dist/content.json (or use /admin/)
+- Project stories and other text: dist/index.html
 - Colors, layout, animation styles: dist/style.css
 - Pointer tilt, motion control, scroll reveals: dist/script.js
 - Images and résumé: replace files inside dist, keeping names or updating links

@@ -30,6 +30,8 @@ if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     portrait.style.setProperty('--rx', '0deg');
   });
 }
+// Fade sections in as they scroll into view; watchReveal is reused for content rendered later
+let watchReveal = () => {};
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) {
@@ -37,10 +39,8 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
       observer.unobserve(entry.target);
     }
   }, { threshold: .08 });
-  document.querySelectorAll('.section-heading, .project, .expertise-grid article, .timeline article, .additional-work').forEach(element => {
-    element.classList.add('reveal');
-    observer.observe(element);
-  });
+  watchReveal = element => { element.classList.add('reveal'); observer.observe(element); };
+  document.querySelectorAll('.section-heading, .project, .expertise-grid article, .timeline article, .additional-work').forEach(watchReveal);
 }
 // Scroll-driven fly-through: scroll position sets the camera depth; particles and cards are projected from it
 (() => {
@@ -155,4 +155,107 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
     links.forEach((link, id) => current && id === current.id ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'));
   }, { rootMargin: '-40% 0px -55% 0px' });
   sections.forEach(section => observer.observe(section));
+})();
+// Editable details: /content.json is managed from the admin panel at /admin/ and overrides the text written in index.html
+(() => {
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const str = value => (value && typeof value === 'object' ? Object.values(value)[0] : value) || '';
+  const list = value => Array.isArray(value) ? value : [];
+  const setLink = (selector, href) => { if (href) document.querySelectorAll(selector).forEach(a => { a.href = href; }); };
+
+  function apply(data) {
+    if (data.resume) document.querySelectorAll('a[data-resume]').forEach(a => { a.href = data.resume; a.download = 'Adithyan-KG-Resume.pdf'; });
+
+    const hero = data.hero || {};
+    const intro = document.querySelector('.intro');
+    if (intro && hero.intro) intro.textContent = hero.intro;
+    const stats = document.querySelector('.hero-bottom');
+    if (stats && list(hero.stats).length) stats.replaceChildren(...list(hero.stats).map(stat => {
+      const cell = make('div');
+      cell.append(make('strong', '', stat.value), make('span', '', stat.label));
+      return cell;
+    }));
+
+    const about = document.querySelector('.about-intro');
+    const paragraphs = list(data.about).map(str).filter(Boolean);
+    if (about && paragraphs.length) {
+      about.querySelectorAll(':scope > p').forEach(p => p.remove());
+      const anchor = about.querySelector(':scope > .text-link');
+      paragraphs.forEach(text => about.insertBefore(make('p', '', text), anchor));
+    }
+
+    const timeline = document.querySelector('.timeline');
+    const jobs = list(data.experience), schools = list(data.education), certs = list(data.certifications);
+    if (timeline && jobs.length + schools.length + certs.length) {
+      const articles = [];
+      for (const job of jobs) {
+        const article = make('article');
+        article.append(make('span', 'micro', job.period), make('h4', '', job.title), make('p', 'organization', job.organization));
+        if (job.description) article.append(make('p', '', job.description));
+        articles.push(article);
+      }
+      for (const school of schools) {
+        const article = make('article');
+        article.append(make('span', 'micro', school.period), make('h4', '', school.degree), make('p', 'organization', school.field), make('p', '', school.institution));
+        if (school.grade) {
+          const grade = make('span', 'grade', school.grade + ' ');
+          if (school.grade_label) grade.append(make('span', '', school.grade_label));
+          article.append(grade);
+        }
+        articles.push(article);
+      }
+      if (certs.length) {
+        const article = make('article'), items = make('ul', 'certs');
+        for (const cert of certs) {
+          const item = make('li', '', cert.name);
+          if (cert.issuer) item.append(make('span', '', cert.issuer));
+          items.append(item);
+        }
+        article.append(make('span', 'micro', 'CERTIFICATIONS'), items);
+        articles.push(article);
+      }
+      timeline.querySelectorAll('article').forEach(article => article.remove());
+      timeline.append(...articles);
+      articles.forEach(watchReveal);
+    }
+
+    // Expertise cards, and the matching skill cards in the fly-through
+    const cards = document.querySelectorAll('.expertise-grid article'), stations = document.querySelectorAll('.station-skill');
+    list(data.expertise).forEach((item, i) => {
+      const chips = () => list(item.skills).map(skill => make('span', '', str(skill)));
+      const card = cards[i], station = stations[i];
+      if (card) {
+        card.querySelector('h3').textContent = item.title;
+        card.querySelector('p').textContent = item.description;
+        card.querySelector('.skill-list').replaceChildren(...chips());
+      }
+      if (station) {
+        const title = station.querySelector('.hg-title');
+        title.textContent = item.title;
+        title.dataset.text = item.title;
+        station.dataset.label = `Skills · ${item.title}`;
+        station.querySelector('.hg-skills').replaceChildren(...chips());
+      }
+    });
+
+    const contact = data.contact || {};
+    const email = document.querySelector('.email');
+    if (email && contact.email) {
+      const arrow = email.querySelector('span');
+      email.href = `mailto:${contact.email}`;
+      email.replaceChildren(`${contact.email} `, ...(arrow ? [arrow] : []));
+    }
+    setLink('a[href*="linkedin.com"]', contact.linkedin);
+    setLink('a[href*="github.com"]', contact.github);
+  }
+
+  fetch('/content.json', { cache: 'no-cache' })
+    .then(response => response.ok ? response.json() : Promise.reject(new Error(`content.json: ${response.status}`)))
+    .then(apply)
+    .catch(error => console.warn('Using the built-in page content.', error));
 })();

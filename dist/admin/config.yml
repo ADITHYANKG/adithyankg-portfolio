@@ -1,0 +1,100 @@
+# Admin panel configuration (Sveltia CMS). Every save is a commit to this repository,
+# which Netlify then deploys. See README.md → "Admin panel".
+backend:
+  name: github
+  repo: ADITHYANKG/adithyankg_portfolio
+  branch: main
+  commit_messages:
+    create: "Admin: add {{slug}}"
+    update: "Admin: update portfolio details"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: delete {{path}}"
+
+# Files uploaded through the admin (such as a new résumé) land here.
+media_folder: dist/uploads
+public_folder: /uploads
+
+collections:
+  - name: site
+    label: Portfolio
+    files:
+      - name: content
+        label: Portfolio details
+        file: dist/content.json
+        format: json
+        fields:
+          - { name: resume, label: Résumé (PDF), widget: file, hint: "Upload the newest résumé. Both download buttons on the site point to it." }
+
+          - name: hero
+            label: Top of the page
+            widget: object
+            fields:
+              - { name: intro, label: Introduction, widget: text }
+              - name: stats
+                label: Highlights row
+                widget: list
+                max: 3
+                summary: "{{value}}"
+                fields:
+                  - { name: value, label: Headline, widget: string }
+                  - { name: label, label: Caption, widget: string }
+
+          - name: about
+            label: About paragraphs
+            widget: list
+            field: { name: text, label: Paragraph, widget: text }
+
+          - name: experience
+            label: Work experience
+            label_singular: Job
+            widget: list
+            summary: "{{title}} — {{organization}}"
+            fields:
+              - { name: period, label: Period, widget: string, hint: "For example: 2024 — PRESENT" }
+              - { name: title, label: Job title, widget: string }
+              - { name: organization, label: Company and location, widget: string }
+              - { name: description, label: Description, widget: text }
+
+          - name: education
+            label: Education
+            label_singular: Qualification
+            widget: list
+            summary: "{{degree}} — {{field}}"
+            fields:
+              - { name: period, label: Period, widget: string }
+              - { name: degree, label: Degree, widget: string }
+              - { name: field, label: Field of study, widget: string }
+              - { name: institution, label: Institution, widget: string }
+              - { name: grade, label: Grade, widget: string, required: false }
+              - { name: grade_label, label: Grade caption, widget: string, required: false }
+
+          - name: certifications
+            label: Certifications
+            label_singular: Certification
+            widget: list
+            summary: "{{name}} — {{issuer}}"
+            fields:
+              - { name: name, label: Certification, widget: string }
+              - { name: issuer, label: Issued by, widget: string }
+
+          - name: expertise
+            label: Expertise cards
+            label_singular: Card
+            widget: list
+            max: 4
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text }
+              - name: skills
+                label: Skills
+                widget: list
+                field: { name: skill, label: Skill, widget: string }
+
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: email, label: Email, widget: string }
+              - { name: linkedin, label: LinkedIn address, widget: string }
+              - { name: github, label: GitHub address, widget: string }
