@@ -149,3 +149,6 @@ nav a[aria-current="true"]:after{content:'';position:absolute;left:0;right:0;bot
 @media(prefers-reduced-motion:reduce){.contact-character img{animation:none}}
 .about-character.reveal,.contact-character.reveal{transform:translateY(34px) scale(.88);transition:opacity .6s ease,transform .8s cubic-bezier(.34,1.56,.64,1)}.about-character.reveal.visible,.contact-character.reveal.visible{transform:none}.about-character img,.contact-character img{translate:var(--lx,0px) var(--ly,0px);rotate:var(--lr,0deg);transition:translate .5s ease-out,rotate .5s ease-out}
 @media(prefers-reduced-motion:reduce){.about-character.reveal,.contact-character.reveal{transform:none;transition:none}.about-character img,.contact-character img{translate:none;rotate:none}}
+.contact-links{min-width:260px}.contact-links a{font-size:20px;font-weight:550;padding:15px 0;border-bottom:1.5px solid #6f8f3a;align-items:center}.contact-links a span{font-size:22px}.contact-character{right:calc(max(56px,(100% - 1240px)/2) + 330px)}
+@media(max-width:1000px){.contact-links{min-width:215px}.contact-links a{font-size:18px;padding:13px 0}.contact-character{right:270px}}
+@media(max-width:720px){.contact-links a{font-size:18px;padding:14px 0}}
