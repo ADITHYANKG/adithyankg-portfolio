@@ -42,6 +42,32 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   watchReveal = element => { element.classList.add('reveal'); observer.observe(element); };
   document.querySelectorAll('.section-heading, .project, .expertise-grid article, .timeline article, .additional-work').forEach(watchReveal);
 }
+// Cartoon characters: pop in on scroll, then lean a little toward the pointer
+(() => {
+  const characters = [...document.querySelectorAll('.about-character, .contact-character')];
+  if (!characters.length) return;
+  characters.forEach(element => watchReveal(element));
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let pointer = null, queued = false;
+  const lean = () => {
+    queued = false;
+    for (const element of characters) {
+      const image = element.querySelector('img');
+      if (!image) continue;
+      const rect = element.getBoundingClientRect();
+      const onScreen = rect.bottom > 0 && rect.top < window.innerHeight;
+      if (!pointer || !onScreen || reducedMotion.matches) { image.removeAttribute('style'); continue; }
+      const x = Math.max(-1, Math.min(1, (pointer.x - (rect.left + rect.width / 2)) / (window.innerWidth / 2)));
+      const y = Math.max(-1, Math.min(1, (pointer.y - (rect.top + rect.height / 2)) / (window.innerHeight / 2)));
+      image.style.setProperty('--lx', `${(x * 10).toFixed(1)}px`);
+      image.style.setProperty('--ly', `${(y * 5).toFixed(1)}px`);
+      image.style.setProperty('--lr', `${(x * 3.5).toFixed(2)}deg`);
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(lean); } };
+  window.addEventListener('pointermove', event => { pointer = { x: event.clientX, y: event.clientY }; queue(); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { pointer = null; queue(); });
+})();
 // Scroll-driven fly-through: scroll position sets the camera depth; particles and cards are projected from it
 (() => {
   const flight = document.querySelector('.flight');
