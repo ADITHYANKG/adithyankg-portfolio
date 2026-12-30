@@ -4,7 +4,7 @@
     "intro": "I’m Adithyan KG. I build LLM-powered applications, RAG systems, and agentic workflows—turning machine learning and language models into software that fits into real healthcare and business work.",
     "stats": [
       {
-        "value": "~2 years",
+        "value": "2+ years",
         "label": "Professional experience"
       },
       {
@@ -18,7 +18,7 @@
     ]
   },
   "about": [
-    "I’m an AI engineer based in Kozhikode, Kerala, with about two years of professional experience and a foundation in Electronics and Communication Engineering.",
+    "I’m an AI engineer based in Kozhikode, Kerala, with two years of professional experience and a foundation in Electronics and Communication Engineering.",
     "My work spans machine learning, LLM-powered applications, RAG, agentic assistants, Python backends, and automation. I care about building AI that is practical, reliable, and secure enough to trust with real work."
   ],
   "experience": [
@@ -29,7 +29,7 @@
       "description": "AI Research & Development team. I design and build LLM-powered applications and agentic systems with LangChain, LangGraph, RAG and tool calling, connected to ERP, messaging and calendar systems. I also develop machine learning models for patient risk prediction, FastAPI backend services, custom Model Context Protocol integrations, and n8n and Make automations, and I deploy and maintain them in production with Docker, CI/CD and AWS."
     },
     {
-      "period": "2024-2024",
+      "period": "Dec 2024 – Dec 2026",
       "title": "Intern – Software Development",
       "organization": "Bridgeon Solutions · Kerala",
       "description": "Developed a responsive e-commerce web application in React.js with product listings, shopping cart functionality and dynamic user interfaces."
@@ -37,7 +37,7 @@
   ],
   "education": [
     {
-      "period": "2020 — 2024",
+      "period": "Sept 2020 — Nov 2024",
       "degree": "Bachelor of Technology",
       "field": "Electronics & Communication Engineering",
       "institution": "Government Engineering College Kozhikode · APJ Abdul Kalam Technological University",
