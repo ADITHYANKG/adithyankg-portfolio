@@ -23,13 +23,13 @@
   ],
   "experience": [
     {
-      "period": "2024 — PRESENT",
+      "period": "2024 — 2026",
       "title": "AI Engineer",
       "organization": "Ontash India Technologies Pvt Ltd · Kerala",
       "description": "AI Research & Development team. I design and build LLM-powered applications and agentic systems with LangChain, LangGraph, RAG and tool calling, connected to ERP, messaging and calendar systems. I also develop machine learning models for patient risk prediction, FastAPI backend services, custom Model Context Protocol integrations, and n8n and Make automations, and I deploy and maintain them in production with Docker, CI/CD and AWS."
     },
     {
-      "period": "2024",
+      "period": "2024-2024",
       "title": "Intern – Software Development",
       "organization": "Bridgeon Solutions · Kerala",
       "description": "Developed a responsive e-commerce web application in React.js with product listings, shopping cart functionality and dynamic user interfaces."
